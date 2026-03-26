@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nginx K8s Test</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-brand">⎈ K8s Deploy</div>
+        <div class="nav-links">
+            <a href="#status">Status</a>
+            <a href="#info">Info</a>
+            <a href="#health">Health</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="badge">✓ Déploiement réussi</div>
+            <h1>Nginx fonctionne sur<br><span class="gradient-text">Kubernetes</span></h1>
+            <p class="subtitle">
+                Ce site statique est servi par un pod Nginx dans votre cluster Kubernetes.
+                Si vous voyez cette page, tout est correctement configuré.
+            </p>
+            <div class="hero-actions">
+                <a href="#info" class="btn btn-primary">Voir les détails</a>
+                <a href="#health" class="btn btn-secondary">Health Check</a>
+            </div>
+        </section>
+
+        <section id="status" class="cards-section">
+            <div class="card">
+                <div class="card-icon card-icon-green">●</div>
+                <h3>Pod Status</h3>
+                <p class="card-value">Running</p>
+                <p class="card-desc">Le pod Nginx est actif et sert le contenu correctement.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon card-icon-blue">⎈</div>
+                <h3>Orchestrateur</h3>
+                <p class="card-value">Kubernetes</p>
+                <p class="card-desc">Géré par le control plane de votre cluster K8s.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon card-icon-purple">⬡</div>
+                <h3>Serveur Web</h3>
+                <p class="card-value">Nginx</p>
+                <p class="card-desc">Serveur web haute performance, reverse proxy & load balancer.</p>
+            </div>
+        </section>
+
+        <section id="info" class="info-section">
+            <h2>Informations de déploiement</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Image</span>
+                    <span class="info-value" id="image-name">nginx:latest</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Port</span>
+                    <span class="info-value">80</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Protocole</span>
+                    <span class="info-value">HTTP</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Type de service</span>
+                    <span class="info-value">ClusterIP / NodePort</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Contenu</span>
+                    <span class="info-value">Site statique</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Timestamp</span>
+                    <span class="info-value" id="deploy-time">—</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="health" class="health-section">
+            <h2>Health Check</h2>
+            <div class="health-container">
+                <div class="health-indicator">
+                    <div class="pulse-ring"></div>
+                    <div class="pulse-dot"></div>
+                </div>
+                <p class="health-status">Tous les systèmes sont opérationnels</p>
+                <div class="health-details">
+                    <div class="health-row">
+                        <span>Serveur HTTP</span>
+                        <span class="tag tag-ok">OK</span>
+                    </div>
+                    <div class="health-row">
+                        <span>Fichiers statiques</span>
+                        <span class="tag tag-ok">OK</span>
+                    </div>
+                    <div class="health-row">
+                        <span>Connectivité réseau</span>
+                        <span class="tag tag-ok">OK</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>⎈ Nginx sur Kubernetes — Test de déploiement</p>
+        <p class="footer-sub">Page générée statiquement • Aucune dépendance backend</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
